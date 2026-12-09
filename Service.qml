@@ -4,6 +4,7 @@ import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -137,8 +138,8 @@ Item {
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
       anchors.bottomMargin: Style.space(150)
-      color: Util.alpha(Color.background, 0.97)
-      borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))
+      color: Util.alpha(Commons.Color.background, 0.97)
+      borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
       radius: Style.cornerRadius
       opacity: root.opened ? 1 : 0
       Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
@@ -154,7 +155,7 @@ Item {
           text: "󰌌  There is a shortcut for that"
           font.family: Style.font.family
           font.pixelSize: Style.font.body
-          color: Util.alpha(Color.popups.text, 0.7)
+          color: Util.alpha(Commons.Color.popups.text, 0.7)
         }
 
         Row {
@@ -170,9 +171,9 @@ Item {
                 width: keyLabel.implicitWidth + Style.space(16)
                 height: keyLabel.implicitHeight + Style.space(8)
                 radius: Math.max(2, Style.cornerRadius / 2)
-                color: Util.alpha(Color.popups.text, 0.08)
+                color: Util.alpha(Commons.Color.popups.text, 0.08)
                 border.width: Math.max(1, Style.space(1))
-                border.color: Color.accent
+                border.color: Commons.Color.accent
                 Text {
                   id: keyLabel
                   anchors.centerIn: parent
@@ -181,7 +182,7 @@ Item {
                   font.family: Style.font.family
                   font.bold: true
                   font.pixelSize: Style.font.title
-                  color: Color.popups.text
+                  color: Commons.Color.popups.text
                 }
               }
             }
@@ -193,7 +194,7 @@ Item {
             text: root.tipText
             font.family: Style.font.family
             font.pixelSize: Style.font.title
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             elide: Text.ElideRight
             width: Math.min(implicitWidth, Style.space(320))
           }
